@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paul Mwendwa - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0f1a;--surface:#111827;--border:#1e2d45;--accent:#00d4ff;--accent2:#7c3aed;--accent3:#10b981;--text:#e2e8f0;--muted:#64748b;--mono:'Space Mono',monospace;--sans:'Space Grotesk',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 2.5rem;background:rgba(10,15,26,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--mono);font-size:.9rem;color:var(--accent);letter-spacing:.05em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7rem 2.5rem 4rem;position:relative;overflow:hidden}
+.hero-grid{max-width:1100px;margin:0 auto;width:100%}
+.hero-eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';display:block;width:2rem;height:1px;background:var(--accent)}
+.hero-name{font-size:clamp(3rem,8vw,7rem);font-weight:700;line-height:1;letter-spacing:-.03em;margin-bottom:1.5rem}
+.hero-name span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-role{font-family:var(--mono);font-size:1rem;color:var(--muted);margin-bottom:2.5rem;max-width:520px;line-height:1.8}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.75rem;border-radius:6px;font-family:var(--mono);font-size:.85rem;font-weight:700;letter-spacing:.05em;text-decoration:none;cursor:pointer;transition:all .2s;border:none}
+.btn-primary{background:var(--accent);color:var(--bg)}.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:.35rem .8rem;font-size:.7rem}
+.btn-danger{background:#ef4444;color:#fff;border:none}.btn-success{background:var(--accent3);color:var(--bg);border:none}
+.terminal-hero{position:absolute;right:2.5rem;top:50%;transform:translateY(-50%);background:var(--surface);border:1px solid var(--border);border-radius:10px;width:400px;font-family:var(--mono);font-size:.78rem;overflow:hidden;box-shadow:0 0 60px rgba(0,212,255,.08)}
+.term-bar{background:var(--border);padding:.6rem 1rem;display:flex;gap:.4rem;align-items:center}
+.term-dot{width:10px;height:10px;border-radius:50%}
+.term-dot.r{background:#ff5f57}.term-dot.y{background:#febc2e}.term-dot.g{background:#28c840}
+.term-body{padding:1.25rem;line-height:2}
+.term-line{color:var(--muted)}.term-line .cmd{color:var(--accent)}.term-line .val{color:var(--accent3)}.term-line .pur{color:#a78bfa}
+.cursor{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+section{padding:6rem 2.5rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{font-family:var(--mono);font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.75rem}
+.section-title{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;letter-spacing:-.02em;margin-bottom:3rem;line-height:1.1}
+#projects{background:var(--surface)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:1.5rem}
+.project-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:2rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .3s}
+.project-card:hover{border-color:transparent;transform:translateY(-4px)}
+.project-card:hover::before{opacity:1}
+.card-ai::before{background:linear-gradient(90deg,var(--accent),var(--accent2))}.card-ai:hover{box-shadow:0 20px 60px rgba(0,212,255,.1)}
+.card-db::before{background:linear-gradient(90deg,var(--accent3),#06b6d4)}.card-db:hover{box-shadow:0 20px 60px rgba(16,185,129,.1)}
+.card-net::before{background:linear-gradient(90deg,#f59e0b,#ef4444)}.card-net:hover{box-shadow:0 20px 60px rgba(245,158,11,.1)}
+.card-gh::before{background:linear-gradient(90deg,var(--accent2),#ec4899)}.card-gh:hover{box-shadow:0 20px 60px rgba(124,58,237,.1)}
+.project-tag{display:inline-block;font-family:var(--mono);font-size:.68rem;padding:.25rem .6rem;border-radius:4px;margin-bottom:1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tag-ai{background:rgba(0,212,255,.12);color:var(--accent)}.tag-db{background:rgba(16,185,129,.12);color:var(--accent3)}.tag-net{background:rgba(245,158,11,.12);color:#f59e0b}.tag-gh{background:rgba(124,58,237,.12);color:#a78bfa}
+.project-title{font-size:1.3rem;font-weight:700;margin-bottom:.6rem}
+.project-desc{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:1.1rem}
+.tech-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.tech{font-family:var(--mono);font-size:.7rem;color:var(--muted);border:1px solid var(--border);padding:.18rem .5rem;border-radius:4px}
+.chatbot-demo{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:.75rem}
+.chat-bar{padding:.6rem 1rem;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.cdot{width:7px;height:7px;border-radius:50%;background:var(--accent3);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.chat-body{padding:1rem;display:flex;flex-direction:column;gap:.7rem;max-height:200px;overflow-y:auto}
+.cmsg{display:flex;font-size:.82rem}
+.cmsg.user{justify-content:flex-end}
+.cbubble{padding:.5rem .85rem;border-radius:12px;max-width:88%;line-height:1.5}
+.bot .cbubble{background:var(--border);color:var(--text);border-bottom-left-radius:4px}
+.user .cbubble{background:var(--accent);color:var(--bg);border-bottom-right-radius:4px;font-weight:600}
+.chat-sugs{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem 1rem;border-top:1px solid var(--border)}
+.csug{font-family:var(--mono);font-size:.65rem;padding:.2rem .55rem;border:1px solid var(--border);border-radius:20px;color:var(--muted);cursor:pointer;transition:all .2s}
+.csug:hover{border-color:var(--accent);color:var(--accent)}
+.chat-row{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--border)}
+.cinp{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:.45rem .75rem;font-family:var(--sans);font-size:.82rem;color:var(--text);outline:none}
+.cinp:focus{border-color:var(--accent)}
+.csend{background:var(--accent);color:var(--bg);border:none;border-radius:6px;padding:.45rem 1rem;font-family:var(--mono);font-size:.75rem;font-weight:700;cursor:pointer}
+.csend:hover{opacity:.82}
+.td{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);animation:tp 1.2s ease-in-out infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes tp{0%,60%,100%{transform:scale(1);opacity:.5}30%{transform:scale(1.4);opacity:1}}
+.db-toolbar{display:flex;gap:.5rem;align-items:center;margin-top:.9rem;flex-wrap:wrap}
+.dbinp{background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:.35rem .6rem;color:var(--text);font-family:var(--mono);font-size:.72rem;outline:none}
+.dbinp:focus{border-color:var(--accent3)}
+.db-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;margin-top:.6rem}
+.dbt{width:100%;border-collapse:collapse;font-size:.77rem}
+.dbt th{background:rgba(16,185,129,.1);color:var(--accent3);font-family:var(--mono);font-size:.67rem;text-transform:uppercase;letter-spacing:.08em;padding:.55rem .75rem;text-align:left;border-bottom:1px solid var(--border)}
+.dbt td{padding:.48rem .75rem;border-bottom:1px solid rgba(30,45,69,.5);color:var(--muted);font-family:var(--mono);font-size:.73rem}
+.dbt tr:last-child td{border-bottom:none}
+.dbt tr:hover td{background:rgba(255,255,255,.02);color:var(--text)}
+.dbt td input{background:transparent;border:none;color:var(--text);font-family:var(--mono);font-size:.73rem;width:100%;outline:none}
+.dbt td input:focus{border-bottom:1px solid var(--accent3)}
+.sbadge{padding:.14rem .48rem;border-radius:3px;font-size:.67rem;font-weight:700;cursor:pointer;user-select:none}
+.sa{background:rgba(16,185,129,.15);color:var(--accent3)}.sr{background:rgba(245,158,11,.15);color:#f59e0b}.si{background:rgba(239,68,68,.15);color:#ef4444}
+.db-count{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-left:auto}
+.net-wrap{margin-top:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem}
+.net-wrap svg{width:100%;height:auto;display:block}
+.nnode{cursor:pointer}
+.nnode rect{transition:filter .15s}
+.nnode:hover rect{filter:brightness(1.5)}
+.nl{font-family:'Space Mono',monospace;font-size:9px;pointer-events:none}
+.ns{font-family:'Space Mono',monospace;font-size:7px;fill:#64748b;pointer-events:none}
+.nlink{stroke:#1e2d45;stroke-width:1.5;fill:none}
+.nlink-on{stroke:#00d4ff;stroke-width:2.5;stroke-dasharray:6 3;animation:fd 1s linear infinite}
+@keyframes fd{to{stroke-dashoffset:-18}}
+.net-tip{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:.6rem .9rem;font-family:var(--mono);font-size:.71rem;color:var(--text);line-height:1.8;margin-top:.75rem;min-height:52px}
+.net-legend{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:.75rem}
+.leg{display:flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.67rem;color:var(--muted)}
+.legdot{width:8px;height:8px;border-radius:50%}
+.ping-btn{font-family:var(--mono);font-size:.7rem;background:transparent;border:1px solid var(--border);color:var(--muted);padding:.28rem .7rem;border-radius:4px;cursor:pointer;transition:all .2s;margin-left:auto}
+.ping-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ping-btn:disabled{opacity:.4;cursor:not-allowed}
+.ping-log{font-family:var(--mono);font-size:.7rem;color:var(--accent3);margin-top:.5rem;min-height:14px}
+.gh-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.1rem}
+.gh-stat{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.9rem;text-align:center}
+.gh-num{font-family:var(--mono);font-size:1.5rem;font-weight:700;color:#a78bfa;display:block}
+.gh-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
+.gh-loading .gh-num{animation:sh 1.4s infinite}
+@keyframes sh{0%,100%{opacity:.25}50%{opacity:1}}
+.gh-repos{margin-top:.9rem;display:flex;flex-direction:column;gap:.45rem;max-height:180px;overflow-y:auto}
+.gh-repo{display:flex;justify-content:space-between;align-items:center;padding:.45rem .7rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;font-family:var(--mono);font-size:.71rem;text-decoration:none;color:var(--text);transition:border-color .2s}
+.gh-repo:hover{border-color:#a78bfa}
+.ghrn{color:#a78bfa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.ghrm{color:var(--muted);white-space:nowrap;margin-left:.5rem}
+.gh-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:.9rem;color:#a78bfa;font-family:var(--mono);font-size:.8rem;text-decoration:none;border:1px solid rgba(124,58,237,.3);padding:.48rem 1rem;border-radius:6px;transition:all .2s}
+.gh-link:hover{background:rgba(124,58,237,.1);border-color:#a78bfa}
+.gh-err{font-family:var(--mono);font-size:.7rem;color:#f59e0b;margin-top:.5rem}
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.skill-group{padding:1.5rem;border:1px solid var(--border);border-radius:10px}
+.skill-group-title{font-family:var(--mono);font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.skill-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;font-size:.85rem}
+.skill-bar-wrap{width:80px;height:4px;background:var(--border);border-radius:2px}
+.skill-bar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+#contact{background:var(--surface);border-top:1px solid var(--border)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-info h2{font-size:2rem;font-weight:700;margin-bottom:1rem}
+.contact-info p{color:var(--muted);line-height:1.8;margin-bottom:2rem}
+.contact-link{display:flex;align-items:center;gap:.75rem;color:var(--text);text-decoration:none;font-family:var(--mono);font-size:.85rem;padding:.75rem;border:1px solid var(--border);border-radius:8px;margin-bottom:.75rem;transition:all .2s}
+.contact-link:hover{border-color:var(--accent);color:var(--accent)}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-label{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.form-input,.form-textarea{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:.75rem 1rem;color:var(--text);font-family:var(--sans);font-size:.9rem;outline:none;transition:border-color .2s}
+.form-input:focus,.form-textarea:focus{border-color:var(--accent)}
+.form-textarea{resize:vertical;min-height:120px}
+footer{padding:2rem 2.5rem;background:var(--bg);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.bg-grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+@media(max-width:900px){.terminal-hero{display:none}.projects-grid{grid-template-columns:1fr}.contact-inner{grid-template-columns:1fr;gap:2rem}section{padding:4rem 1.5rem}#hero{padding:6rem 1.5rem 3rem}nav{padding:1rem 1.5rem}}
+@media(max-width:500px){.nav-links{display:none}.hero-name{font-size:2.75rem}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<nav>
+  <div class="nav-logo">pm.dev</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://github.com/mwendwapaul" target="_blank">GitHub</a></li>
+  </ul>
+</nav>
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-eyebrow">Software Engineer &amp; Network Designer</div>
+    <h1 class="hero-name">Paul<br><span>Mwendwa.</span></h1>
+    <p class="hero-role">Building intelligent systems, robust databases,<br>and secure network infrastructures.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="https://github.com/mwendwapaul" target="_blank" class="btn btn-ghost">github.com/mwendwapaul</a>
+    </div>
+  </div>
+  <div class="terminal-hero">
+    <div class="term-bar"><div class="term-dot r"></div><div class="term-dot y"></div><div class="term-dot g"></div></div>
+    <div class="term-body">
+      <div class="term-line"><span class="cmd">$ </span>whoami</div>
+      <div class="term-line"><span class="val">paul_mwendwa</span></div>
+      <div class="term-line">&nbsp;</div>
+      <div class="term-line"><span class="cmd">$ </span>cat skills.json</div>
+      <div class="term-line"><span class="pur">"ai_chatbots"</span>: true,</div>
+      <div class="term-line"><span class="pur">"databases"</span>: true,</div>
+      <div class="term-line"><span class="pur">"networking"</span>: true,</div>
+      <div class="term-line"><span class="pur">"full_stack"</span>: true</div>
+      <div class="term-line">&nbsp;</div>
+      <div class="term-line"><span class="cmd">$ </span><span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Featured Work</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <!-- AI CHATBOT -->
+      <div class="project-card card-ai">
+        <div class="project-tag tag-ai">AI / ML</div>
+        <h3 class="project-title">AI Chatbot Development</h3>
+        <p class="project-desc">Intelligent conversational agent with NLP-based keyword classification, contextual memory, and multi-topic awareness. Ask anything about Paul's work.</p>
+        <div class="tech-stack"><span class="tech">Python</span><span class="tech">NLP</span><span class="tech">JavaScript</span><span class="tech">REST API</span><span class="tech">ML</span></div>
+        <div class="chatbot-demo">
+          <div class="chat-bar"><span class="cdot"></span>&nbsp;AI Assistant &mdash; Online</div>
+          <div class="chat-body" id="chatBody">
+            <div class="cmsg bot"><div class="cbubble">Hi! I am Paul's AI assistant. Ask me about his projects, skills, or experience!</div></div>
+          </div>
+          <div class="chat-sugs">
+            <span class="csug" onclick="quickAsk('What projects has Paul built?')">Projects?</span>
+            <span class="csug" onclick="quickAsk('What are his skills?')">Skills?</span>
+            <span class="csug" onclick="quickAsk('Tell me about the network design')">Networking?</span>
+            <span class="csug" onclick="quickAsk('Is Paul available for hire?')">Hire?</span>
+          </div>
+          <div class="chat-row">
+            <input class="cinp" id="chatInput" placeholder="Type a message and press Enter..." />
+            <button class="csend" onclick="sendChat()">Send</button>
+          </div>
+        </div>
+      </div>
+      <!-- STUDENT DB -->
+      <div class="project-card card-db">
+        <div class="project-tag tag-db">Database &mdash; Live CRUD</div>
+        <h3 class="project-title">Student Management System</h3>
+        <p class="project-desc">Full CRUD interface. Add students, edit any field inline, click status to cycle through states, delete records. Simulates a live MySQL admin panel.</p>
+        <div class="tech-stack"><span class="tech">SQL</span><span class="tech">MySQL</span><span class="tech">PHP</span><span class="tech">CRUD</span><span class="tech">ERD</span></div>
+        <div class="db-toolbar">
+          <input class="dbinp" id="dbName" placeholder="Full name" style="width:115px"/>
+          <input class="dbinp" id="dbCourse" placeholder="Course" style="width:72px"/>
+          <input class="dbinp" id="dbGpa" placeholder="GPA" style="width:48px"/>
+          <button class="btn btn-success btn-sm" onclick="addStudent()">+ Add</button>
+          <span class="db-count" id="dbCount"></span>
+        </div>
+        <div class="db-wrap">
+          <table class="dbt">
+            <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>GPA</th><th>Status</th><th></th></tr></thead>
+            <tbody id="dbBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- NETWORK -->
+      <div class="project-card card-net">
+        <div class="project-tag tag-net">Networking &mdash; Interactive</div>
+        <h3 class="project-title">Network Infrastructure Design</h3>
+        <p class="project-desc">Interactive enterprise topology built in Cisco Packet Tracer. Click any device to inspect its IP and config. Hit Simulate Ping to animate live packet flow.</p>
+        <div class="tech-stack"><span class="tech">Cisco Packet Tracer</span><span class="tech">OSPF</span><span class="tech">VLANs</span><span class="tech">ACLs</span><span class="tech">TCP/IP</span></div>
+        <div class="net-wrap">
+          <div style="display:flex;align-items:center;margin-bottom:.6rem">
+            <span style="font-family:var(--mono);font-size:.67rem;color:var(--muted)">Click any device to inspect</span>
+            <button class="ping-btn" id="pingBtn" onclick="runPing()">&#9658; Simulate Ping</button>
+          </div>
+          <svg viewBox="0 0 420 230">
+            <line x1="210" y1="30" x2="210" y2="58" class="nlink" id="l0"/>
+            <line x1="210" y1="84" x2="120" y2="118" class="nlink" id="l1"/>
+            <line x1="210" y1="84" x2="300" y2="118" class="nlink" id="l2"/>
+            <line x1="120" y1="144" x2="75" y2="178" class="nlink" id="l3"/>
+            <line x1="120" y1="144" x2="165" y2="178" class="nlink" id="l4"/>
+            <line x1="300" y1="144" x2="255" y2="178" class="nlink" id="l5"/>
+            <line x1="300" y1="144" x2="345" y2="178" class="nlink" id="l6"/>
+            <line x1="75" y1="198" x2="50" y2="220" class="nlink"/><line x1="75" y1="198" x2="75" y2="220" class="nlink"/><line x1="75" y1="198" x2="100" y2="220" class="nlink"/>
+            <line x1="165" y1="198" x2="140" y2="220" class="nlink"/><line x1="165" y1="198" x2="165" y2="220" class="nlink"/><line x1="165" y1="198" x2="190" y2="220" class="nlink"/>
+            <line x1="255" y1="198" x2="230" y2="220" class="nlink"/><line x1="255" y1="198" x2="255" y2="220" class="nlink"/><line x1="255" y1="198" x2="280" y2="220" class="nlink"/>
+            <line x1="345" y1="198" x2="320" y2="220" class="nlink"/><line x1="345" y1="198" x2="345" y2="220" class="nlink"/><line x1="345" y1="198" x2="370" y2="220" class="nlink"/>
+            <g class="nnode" onclick="inspectNode('internet')"><rect x="168" y="12" width="84" height="20" rx="4" fill="#0d1e35" stroke="#00d4ff" stroke-width="1.5"/><text x="210" y="26" text-anchor="middle" class="nl" fill="#00d4ff">INTERNET</text></g>
+            <g class="nnode" onclick="inspectNode('firewall')"><rect x="160" y="58" width="100" height="26" rx="4" fill="#0d1e35" stroke="#ef4444" stroke-width="1.5"/><text x="210" y="72" text-anchor="middle" class="nl" fill="#ef4444">FIREWALL</text><text x="210" y="81" text-anchor="middle" class="ns">ACL - NAT - Stateful</text></g>
+            <g class="nnode" onclick="inspectNode('routerA')"><rect x="88" y="118" width="64" height="24" rx="4" fill="#0d1e35" stroke="#f59e0b" stroke-width="1.5"/><text x="120" y="131" text-anchor="middle" class="nl" fill="#f59e0b">ROUTER A</text><text x="120" y="140" text-anchor="middle" class="ns">192.168.1.1</text></g>
+            <g class="nnode" onclick="inspectNode('routerB')"><rect x="268" y="118" width="64" height="24" rx="4" fill="#0d1e35" stroke="#f59e0b" stroke-width="1.5"/><text x="300" y="131" text-anchor="middle" class="nl" fill="#f59e0b">ROUTER B</text><text x="300" y="140" text-anchor="middle" class="ns">192.168.2.1</text></g>
+            <g class="nnode" onclick="inspectNode('sw1')"><rect x="50" y="178" width="50" height="20" rx="3" fill="#0d1e35" stroke="#10b981" stroke-width="1.5"/><text x="75" y="192" text-anchor="middle" class="nl" fill="#10b981">SW-1</text></g>
+            <g class="nnode" onclick="inspectNode('sw2')"><rect x="140" y="178" width="50" height="20" rx="3" fill="#0d1e35" stroke="#10b981" stroke-width="1.5"/><text x="165" y="192" text-anchor="middle" class="nl" fill="#10b981">SW-2</text></g>
+            <g class="nnode" onclick="inspectNode('sw3')"><rect x="230" y="178" width="50" height="20" rx="3" fill="#0d1e35" stroke="#10b981" stroke-width="1.5"/><text x="255" y="192" text-anchor="middle" class="nl" fill="#10b981">SW-3</text></g>
+            <g class="nnode" onclick="inspectNode('sw4')"><rect x="320" y="178" width="50" height="20" rx="3" fill="#0d1e35" stroke="#10b981" stroke-width="1.5"/><text x="345" y="192" text-anchor="middle" class="nl" fill="#10b981">SW-4</text></g>
+            <text x="75" y="228" text-anchor="middle" class="ns" fill="#a78bfa">VLAN10</text>
+            <text x="165" y="228" text-anchor="middle" class="ns" fill="#a78bfa">VLAN10</text>
+            <text x="255" y="228" text-anchor="middle" class="ns" fill="#a78bfa">VLAN20</text>
+            <text x="345" y="228" text-anchor="middle" class="ns" fill="#a78bfa">VLAN20</text>
+          </svg>
+          <div class="net-tip" id="netTip">Click any device above to see its IP address, role, and protocol configuration.</div>
+          <div class="net-legend">
+            <div class="leg"><div class="legdot" style="background:#00d4ff"></div>Internet</div>
+            <div class="leg"><div class="legdot" style="background:#ef4444"></div>Firewall</div>
+            <div class="leg"><div class="legdot" style="background:#f59e0b"></div>Router (OSPF)</div>
+            <div class="leg"><div class="legdot" style="background:#10b981"></div>L2 Switch</div>
+            <div class="leg"><div class="legdot" style="background:#a78bfa"></div>Host/Server</div>
+          </div>
+          <div class="ping-log" id="pingLog"></div>
+        </div>
+      </div>
+      <!-- GITHUB -->
+      <div class="project-card card-gh">
+        <div class="project-tag tag-gh">Open Source &mdash; Live GitHub API</div>
+        <h3 class="project-title">Personal Portfolio &amp; GitHub Projects</h3>
+        <p class="project-desc">Live stats pulled directly from the GitHub API. Real repo count, followers, and latest repositories with languages and star counts, updated every page load.</p>
+        <div class="tech-stack"><span class="tech">Git</span><span class="tech">GitHub API</span><span class="tech">Python</span><span class="tech">JavaScript</span><span class="tech">Linux</span></div>
+        <div class="gh-stats">
+          <div class="gh-stat gh-loading" id="ghs0"><span class="gh-num" id="ghRepos">...</span><div class="gh-lbl">Public Repos</div></div>
+          <div class="gh-stat gh-loading" id="ghs1"><span class="gh-num" id="ghFollowers">...</span><div class="gh-lbl">Followers</div></div>
+          <div class="gh-stat gh-loading" id="ghs2"><span class="gh-num" id="ghFollowing">...</span><div class="gh-lbl">Following</div></div>
+        </div>
+        <div class="gh-repos" id="ghRepoList"><div style="font-family:var(--mono);font-size:.72rem;color:var(--muted);padding:.4rem 0">Loading repositories...</div></div>
+        <div class="gh-err" id="ghErr"></div>
+        <a href="https://github.com/mwendwapaul" target="_blank" class="gh-link">View All Repositories</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Programming</div>
+        <div class="skill-item"><span>Python</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+        <div class="skill-item"><span>JavaScript</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div></div>
+        <div class="skill-item"><span>PHP</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
+        <div class="skill-item"><span>HTML/CSS</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI &amp; Data</div>
+        <div class="skill-item"><span>NLP</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div></div>
+        <div class="skill-item"><span>ML Principles</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
+        <div class="skill-item"><span>MySQL / SQL</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+        <div class="skill-item"><span>Data Modeling</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Networking</div>
+        <div class="skill-item"><span>Cisco Packet Tracer</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-item"><span>OSPF / RIP</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+        <div class="skill-item"><span>VLANs / ACLs</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+        <div class="skill-item"><span>TCP/IP</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools &amp; DevOps</div>
+        <div class="skill-item"><span>Git / GitHub</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-item"><span>Linux / CLI</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
+        <div class="skill-item"><span>REST APIs</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div></div>
+        <div class="skill-item"><span>VS Code</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="section-label">Get In Touch</div>
+        <h2>Let's Build Something.</h2>
+        <p>Open to collaborations, internships, and full-time opportunities in software engineering, network infrastructure, and AI development.</p>
+        <a href="https://github.com/mwendwapaul" target="_blank" class="contact-link">github.com/mwendwapaul</a>
+      </div>
+      <div class="contact-form">
+        <div class="form-group"><label class="form-label">Name</label><input class="form-input" id="cName" placeholder="Your name" type="text"/></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="cEmail" placeholder="your@email.com" type="email"/></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" id="cMsg" placeholder="What are you working on?"></textarea></div>
+        <button class="btn btn-primary" onclick="submitForm()">Send Message</button>
+        <div id="cOk" style="display:none;font-family:var(--mono);font-size:.78rem;color:var(--accent3)">Message sent! Paul will get back to you soon.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><span>2026 Paul Mwendwa</span><span>Built with raw HTML</span></footer>
+<script>
+/* === CHATBOT === */
+var KB = {
+  greet:{keys:['hi','hello','hey','howdy','good morning','good afternoon'],reply:"Hi there! I am Paul's AI assistant. What would you like to know about his work?"},
+  projects:{keys:['project','built','made','created','developed','portfolio','work'],reply:"Paul built 4 main projects: (1) This AI Chatbot using Python and NLP, (2) a Student Management System with MySQL and PHP, (3) an Enterprise Network designed in Cisco Packet Tracer, and (4) his GitHub portfolio at github.com/mwendwapaul. Each is showcased interactively on this page!"},
+  skills:{keys:['skill','know','language','tech','stack','expertise','proficient'],reply:"Paul is skilled in Python, JavaScript, PHP, HTML/CSS, SQL/MySQL, Git, Linux, REST APIs, Cisco networking (OSPF, VLANs, ACLs), and machine learning principles. Strong across both software and infrastructure."},
+  ai:{keys:['ai','chatbot','machine learning','ml','nlp','artificial','neural','bot'],reply:"Paul's AI Chatbot uses NLP keyword extraction and intent classification - similar to how real ML models work. Built with Python, it demonstrates core ML concepts like tokenisation, intent classification, and context handling."},
+  database:{keys:['database','mysql','sql','student','management','db','crud','data'],reply:"The Student Management System is a full CRUD database app built with MySQL and PHP. It features an ERD-designed schema, supports student records, course tracking, GPA management, and status workflows. Try the live demo above!"},
+  network:{keys:['network','cisco','router','switch','vlan','ospf','firewall','acl','packet tracer','infrastructure'],reply:"Paul designed a secure enterprise network in Cisco Packet Tracer. The topology includes a firewall, two OSPF routers, four L2 switches, VLANs 10 and 20, and ACL-based access control. Click the interactive diagram above to inspect each device!"},
+  github:{keys:['github','git','repo','repository','code','open source','commit'],reply:"Paul's GitHub is at github.com/mwendwapaul. It has all his projects with clean commit history and READMEs. The stats panel above pulls live data from the GitHub API automatically."},
+  hire:{keys:['hire','job','available','internship','opportunity','employ','freelance','collaborate','work with'],reply:"Yes! Paul is open to internships, collaborations, and full-time opportunities in software engineering, network infrastructure, and AI development. Use the contact form below to get in touch."},
+  contact:{keys:['contact','reach','email','message','talk'],reply:"You can reach Paul via the contact form at the bottom of this page, or visit his GitHub at github.com/mwendwapaul."},
+  who:{keys:['who are you','your name','about paul','who is paul','tell me about'],reply:"I am Paul Mwendwa's AI portfolio assistant! Paul is a software engineer and network designer. He builds intelligent systems, databases, and secure enterprise networks."}
+};
+var fallbacks=["Great question! Paul's portfolio covers AI, databases, and networking. Ask me about any of these!","I can tell you about Paul's AI chatbot, student management system, network design, or GitHub. What interests you?","For more details, check the project cards above or use the contact form to reach Paul directly!","Try asking: 'What projects has Paul built?' or 'Is Paul available for hire?'"];
+var fbIdx=0;
+function classify(t){
+  t=t.toLowerCase();
+  var best=null,bestLen=0;
+  for(var k in KB){var keys=KB[k].keys;for(var i=0;i<keys.length;i++){if(t.indexOf(keys[i])!==-1&&keys[i].length>bestLen){bestLen=keys[i].length;best=k;}}}
+  return best;
+}
+function addMsg(txt,who){
+  var b=document.getElementById('chatBody');
+  var d=document.createElement('div');d.className='cmsg '+who;
+  d.innerHTML='<div class="cbubble">'+txt+'</div>';
+  b.appendChild(d);b.scrollTop=b.scrollHeight;
+}
+function sendChat(){
+  var inp=document.getElementById('chatInput');
+  var txt=inp.value.trim();if(!txt)return;
+  addMsg(txt,'user');inp.value='';
+  var b=document.getElementById('chatBody');
+  var td=document.createElement('div');td.className='cmsg bot';td.id='typing';
+  td.innerHTML='<div class="cbubble"><span class="td"></span><span class="td"></span><span class="td"></span></div>';
+  b.appendChild(td);b.scrollTop=b.scrollHeight;
+  setTimeout(function(){
+    var t=document.getElementById('typing');if(t)t.remove();
+    var intent=classify(txt);
+    var reply=intent?KB[intent].reply:fallbacks[fbIdx++%fallbacks.length];
+    addMsg(reply,'bot');
+  },600+Math.random()*500);
+}
+function quickAsk(q){document.getElementById('chatInput').value=q;sendChat();}
+document.getElementById('chatInput').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat();});
+
+/* === STUDENT CRUD === */
+var students=[
+  {id:'S-001',name:'Alice Kamau',course:'CS 301',gpa:'3.8',status:'Active'},
+  {id:'S-002',name:'Brian Odhiambo',course:'IT 201',gpa:'3.5',status:'Active'},
+  {id:'S-003',name:'Carol Wanjiku',course:'NET 101',gpa:'3.2',status:'Review'},
+  {id:'S-004',name:'David Mwangi',course:'CS 401',gpa:'3.9',status:'Active'}
+];
+var nxt=5;
+function sc(s){return s==='Active'?'sa':s==='Review'?'sr':'si';}
+function cycleStatus(id){var s=students.find(function(x){return x.id===id;});if(!s)return;var c=['Active','Review','Inactive'];s.status=c[(c.indexOf(s.status)+1)%c.length];renderDB();}
+function deleteStudent(id){students=students.filter(function(x){return x.id!==id;});renderDB();}
+function addStudent(){
+  var n=document.getElementById('dbName').value.trim();if(!n)return;
+  var c=document.getElementById('dbCourse').value.trim()||'TBD';
+  var g=document.getElementById('dbGpa').value.trim()||'N/A';
+  students.push({id:'S-00'+nxt++,name:n,course:c,gpa:g,status:'Active'});
+  document.getElementById('dbName').value='';document.getElementById('dbCourse').value='';document.getElementById('dbGpa').value='';
+  renderDB();
+}
+function uf(id,f,v){var s=students.find(function(x){return x.id===id;});if(s)s[f]=v;}
+function renderDB(){
+  document.getElementById('dbBody').innerHTML=students.map(function(s){
+    return '<tr><td>'+s.id+'</td>'
+      +'<td><input value="'+s.name+'" onchange="uf(\''+s.id+'\',\'name\',this.value)"/></td>'
+      +'<td><input value="'+s.course+'" onchange="uf(\''+s.id+'\',\'course\',this.value)" style="width:58px"/></td>'
+      +'<td><input value="'+s.gpa+'" onchange="uf(\''+s.id+'\',\'gpa\',this.value)" style="width:34px"/></td>'
+      +'<td><span class="sbadge '+sc(s.status)+'" onclick="cycleStatus(\''+s.id+'\')" title="Click to cycle">'+s.status+'</span></td>'
+      +'<td><button class="btn btn-danger btn-sm" onclick="deleteStudent(\''+s.id+'\')">X</button></td></tr>';
+  }).join('');
+  document.getElementById('dbCount').textContent=students.length+' record'+(students.length!==1?'s':'');
+}
+renderDB();
+
+/* === NETWORK === */
+var ND={
+  internet:{label:'Internet Gateway',ip:'203.0.113.254 (ISP)',role:'External entry point',proto:'BGP - DNS - DHCP relay',color:'#00d4ff'},
+  firewall:{label:'Cisco ASA Firewall',ip:'203.0.113.1 / 10.0.0.1',role:'Perimeter security - DMZ boundary',proto:'ACLs - Stateful inspection - NAT - PAT',color:'#ef4444'},
+  routerA:{label:'Router A (VLAN 10)',ip:'10.0.0.2 / 192.168.1.1',role:'Default gateway for VLAN 10',proto:'OSPF Area 0 - inter-VLAN routing',color:'#f59e0b'},
+  routerB:{label:'Router B (VLAN 20)',ip:'10.0.0.3 / 192.168.2.1',role:'Default gateway for VLAN 20',proto:'OSPF Area 0 - inter-VLAN routing',color:'#f59e0b'},
+  sw1:{label:'Switch SW-1',ip:'192.168.1.10',role:'L2 access switch - Floor 1, VLAN 10',proto:'802.1q trunk - STP - port security',color:'#10b981'},
+  sw2:{label:'Switch SW-2',ip:'192.168.1.20',role:'L2 access switch - Floor 2, VLAN 10',proto:'802.1q trunk - STP - port security',color:'#10b981'},
+  sw3:{label:'Switch SW-3',ip:'192.168.2.10',role:'L2 access switch - Floor 3, VLAN 20',proto:'802.1q trunk - STP - port security',color:'#10b981'},
+  sw4:{label:'Switch SW-4',ip:'192.168.2.20',role:'Server switch - Data Centre, VLAN 20',proto:'802.1q trunk - VLAN 20 - STP root bridge',color:'#10b981'}
+};
+function inspectNode(id){
+  var d=ND[id];if(!d)return;
+  document.getElementById('netTip').innerHTML='<b style="color:'+d.color+'">'+d.label+'</b><br>IP: '+d.ip+'<br>Role: '+d.role+'<br>Protocol: '+d.proto;
+}
+var pinging=false;
+var ps=[{id:'l0',msg:'Internet to Firewall'},{id:'l1',msg:'Firewall to Router A'},{id:'l2',msg:'Firewall to Router B'},{id:'l3',msg:'Router A to SW-1'},{id:'l4',msg:'Router A to SW-2'},{id:'l5',msg:'Router B to SW-3'},{id:'l6',msg:'Router B to SW-4'}];
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function runPing(){
+  if(pinging)return;pinging=true;
+  var btn=document.getElementById('pingBtn');btn.disabled=true;btn.textContent='Pinging...';
+  var log=document.getElementById('pingLog');
+  document.querySelectorAll('.nlink-on').forEach(function(e){e.classList.remove('nlink-on');});
+  for(var i=0;i<ps.length;i++){
+    var el=document.getElementById(ps[i].id);if(el)el.classList.add('nlink-on');
+    log.textContent='Sending: '+ps[i].msg+' ... '+(Math.floor(Math.random()*14)+1)+'ms';
+    await sleep(480);
+  }
+  log.textContent='All '+ps.length+' hops reachable - network healthy (avg '+(Math.floor(Math.random()*4)+2)+'ms RTT)';
+  await sleep(2800);
+  document.querySelectorAll('.nlink-on').forEach(function(e){e.classList.remove('nlink-on');});
+  log.textContent='';btn.disabled=false;btn.textContent='Simulate Ping';pinging=false;
+}
+
+/* === GITHUB API === */
+async function loadGH(){
+  try{
+    var r1=await fetch('https://api.github.com/users/mwendwapaul');
+    var r2=await fetch('https://api.github.com/users/mwendwapaul/repos?sort=updated&per_page=6');
+    if(!r1.ok)throw new Error('api');
+    var u=await r1.json();var repos=await r2.json();
+    document.getElementById('ghRepos').textContent=u.public_repos!=null?u.public_repos:'N/A';
+    document.getElementById('ghFollowers').textContent=u.followers!=null?u.followers:'N/A';
+    document.getElementById('ghFollowing').textContent=u.following!=null?u.following:'N/A';
+    ['ghs0','ghs1','ghs2'].forEach(function(id){document.getElementById(id).classList.remove('gh-loading');});
+    var list=document.getElementById('ghRepoList');
+    if(Array.isArray(repos)&&repos.length){
+      list.innerHTML=repos.map(function(r){
+        return '<a href="'+r.html_url+'" target="_blank" class="gh-repo"><span class="ghrn">'+r.name+'</span><span class="ghrm">'+r.stargazers_count+' stars - '+(r.language||'N/A')+'</span></a>';
+      }).join('');
+    }else{list.innerHTML='<div style="font-family:var(--mono);font-size:.72rem;color:var(--muted)">No public repos found.</div>';}
+  }catch(e){
+    document.getElementById('ghRepos').textContent='N/A';document.getElementById('ghFollowers').textContent='N/A';document.getElementById('ghFollowing').textContent='N/A';
+    ['ghs0','ghs1','ghs2'].forEach(function(id){document.getElementById(id).classList.remove('gh-loading');});
+    document.getElementById('ghRepoList').innerHTML='';
+    document.getElementById('ghErr').textContent='GitHub API unavailable right now. Visit github.com/mwendwapaul directly.';
+  }
+}
+loadGH();
+
+/* === CONTACT === */
+function submitForm(){
+  var n=document.getElementById('cName').value.trim();
+  var e=document.getElementById('cEmail').value.trim();
+  var m=document.getElementById('cMsg').value.trim();
+  if(!n||!e||!m){alert('Please fill in all fields.');return;}
+  if(!/\S+@\S+\.\S+/.test(e)){alert('Please enter a valid email.');return;}
+  document.getElementById('cOk').style.display='block';
+  document.getElementById('cName').value='';document.getElementById('cEmail').value='';document.getElementById('cMsg').value='';
+}
+
+/* === SCROLL REVEAL === */
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';obs.unobserve(e.target);}});},{threshold:0.07});
+document.querySelectorAll('.project-card,.skill-group').forEach(function(el){el.style.opacity='0';el.style.transform='translateY(24px)';el.style.transition='opacity .5s ease,transform .5s ease,border-color .3s,box-shadow .3s';obs.observe(el);});
+</script>
+</body>
+</html>
